@@ -17,6 +17,7 @@ urlpatterns = [
     path('', include('enquetes.urls')),
     path('', include('expertise.urls')),
     path('', include('appel.urls')),
+    path('', include('staff.urls')),
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

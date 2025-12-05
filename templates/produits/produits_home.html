@@ -1,14 +1,15 @@
 {% extends "base_templates.html" %}
 {% block content %}
+{% include "header/header.html" %}
 {% include "navbar/navbar.html" %}
 
 <!-- Bannière Hero Produits & Services -->
-<section class="relative bg-gradient-to-br from-gray-900 via-gray-800 to-orange-900 text-white py-24 overflow-hidden">
+<section class="relative bg-gradient-to-br from-gray-900 via-gray-800 to-blue-900 text-white py-24 overflow-hidden">
     <div class="absolute inset-0 bg-black/20"></div>
     <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.05"%3E%3Ccircle cx="30" cy="30" r="2"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
     <div class="relative max-w-7xl mx-auto px-6 text-center fade-in">
-        <h1 class="text-5xl md:text-7xl font-extrabold mb-6 bg-gradient-to-r from-orange-400 to-orange-600 bg-clip-text text-transparent slide-up animate-delay-200">
-            Nos Produits & Services
+        <h1 class="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold mb-6 bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent slide-up animate-delay-200">
+            Découvrez nos produits et services révolutionnaires pour booster votre entreprise
         </h1>
         <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed slide-up animate-delay-400">
             Découvrez notre gamme complète de solutions technologiques innovantes et de services d'accompagnement
@@ -55,7 +56,7 @@
           {% endif %}
 
           <!-- Badge catégorie -->
-          <div class="absolute top-2 left-2 bg-orange-500 text-white text-xs px-2 py-1 rounded">
+          <div class="absolute top-2 left-2 bg-blue-500 text-white text-xs px-2 py-1 rounded">
             {{ produit.categorie_produit }}
           </div>
 
@@ -76,7 +77,7 @@
             {{ produit.description_produit|truncatewords:20 }}
           </p>
           <div class="flex items-center justify-between mb-4">
-            <span class="text-xl font-bold text-orange-600">
+            <span class="text-xl font-bold text-blue-600">
               {{ produit.prix_produit|default:"€99" }}
             </span>
             <span class="text-sm text-gray-500">
@@ -85,7 +86,7 @@
           </div>
           <div class="flex gap-2">
             <a href="{% url 'produit_detail' produit.id %}"
-               class="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-medium py-2 px-4 rounded text-center transition-colors">
+               class="flex-1 bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-4 rounded text-center transition-colors">
               Voir Détails
             </a>
             {% if user.is_staff %}

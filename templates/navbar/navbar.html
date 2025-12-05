@@ -1,179 +1,58 @@
-<nav
-  class="bg-gradient-to-r from-slate-900 to-slate-800 text-white shadow-2xl py-4 md:py-6 h-14 md:h-16 flex items-center justify-center backdrop-blur-sm"
->
-  <div
-    class="max-w-7xl mx-auto px-6 md:px-8 flex items-center justify-between w-full"
-  >
-    <!-- Logo -->
-    <h1 class="text-2xl md:text-3xl font-extrabold text-orange-500 hover:text-orange-400 transition-all duration-300 hover:drop-shadow-lg">
-      <i class="fas fa-laptop-code mr-2"></i>Innov<span class="text-white">C</span>omputer
-    </h1>
+<nav class="bg-gray-900 border-b border-secondary-200/50 py-4 ">
+    <div class="max-w-7xl mx-auto px-6 md:px-8">
+        <div class="flex items-center">
+            <!-- Logo -->
+            <!-- <div class="flex-shrink-0">
+                <a href="{% url 'accueil' %}" class="text-xl md:text-2xl font-bold gradient-text hover:scale-105 transition-all duration-300 flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center shadow-lg">
+                        <i class="fas fa-laptop-code text-white text-sm"></i>
+                    </div>
+                    <span class="font-extrabold tracking-tight">Innov<span class="text-primary-600">C</span>omputer</span>
+                </a>
+            </div> -->
 
-    <!-- Menu Desktop -->
-    <ul class="hidden lg:flex gap-x-6 text-base">
-      <li>
-        <a href="{% url 'accueil' %}" class="flex items-center gap-2 hover:text-orange-500 transition-all duration-300 hover:scale-105">
-          <i class="fas fa-home"></i>Accueil
-        </a>
-      </li>
-      <li>
-        <a href="{% url 'a_propos' %}" class="flex items-center gap-2 hover:text-orange-500 transition-all duration-300 hover:scale-105">
-          <i class="fas fa-info-circle"></i>À propos
-        </a>
-      </li>
-      <li>
-        <a href="{% url 'produits' %}" class="flex items-center gap-2 hover:text-orange-500 transition-all duration-300 hover:scale-105">
-          <i class="fas fa-shopping-cart"></i>Produits
-        </a>
-      </li>
-      <li>
-        <a href="{% url 'formations' %}" class="flex items-center gap-2 hover:text-orange-500 transition-all duration-300 hover:scale-105">
-          <i class="fas fa-graduation-cap"></i>Formations
-        </a>
-      </li>
-      <li>
-        <a href="{% url 'blog' %}" class="flex items-center gap-2 hover:text-orange-500 transition-all duration-300 hover:scale-105">
-          <i class="fas fa-blog"></i>Blog
-        </a>
-      </li>
-      <li>
-        <a href="{% url 'contact' %}" class="flex items-center gap-2 hover:text-orange-500 transition-all duration-300 hover:scale-105">
-          <i class="fas fa-envelope"></i>Contact
-        </a>
-      </li>
-      {% if user.is_staff %}
-      <li>
-        <a href="{% url 'tresorerie' %}" class="flex items-center gap-2 hover:text-orange-500 transition-all duration-300 hover:scale-105">
-          <i class="fas fa-wallet"></i>Trésorerie
-        </a>
-      </li>
-      {% endif %}
-    </ul>
+            <!-- Spacer -->
+            <div class="flex-1"></div>
 
-    <!-- Boutons Connexion / Inscription + Profil -->
-    <div class="hidden lg:flex items-center gap-4">
-      <a
-        href="{% url 'login' %}"
-        class="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 p-2 md:p-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 font-semibold flex items-center gap-2"
-        ><i class="fas fa-user"></i>Connexion</a
-      >
-      <a
-        href="{% url 'register' %}"
-        class="bg-gradient-to-r from-white to-gray-100 text-orange-500 hover:from-gray-100 hover:to-gray-200 p-2 md:p-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 font-bold flex items-center gap-2"
-        ><i class="fas fa-user-plus"></i>S'inscrire</a
-      >
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-1">
+                <a href="{% url 'accueil' %}" class="nav-link text-white hover:text-primary-600 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:bg-primary-50 hover:scale-105 hover:shadow-lg hover:shadow-primary-500/25 relative group {% if request.resolver_match.url_name == 'accueil' %}bg-primary-100 text-primary-700 shadow-md shadow-primary-500/25{% endif %}">
+                    <i class="fas fa-home mr-2"></i>Accueil
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-500 to-primary-600 group-hover:w-full transition-all duration-300 {% if request.resolver_match.url_name == 'accueil' %}w-full{% endif %}"></span>
+                </a>
+                <a href="{% url 'a_propos' %}" class="nav-link text-white hover:text-primary-600 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:bg-primary-50 hover:scale-105 hover:shadow-lg hover:shadow-primary-500/25 relative group {% if request.resolver_match.url_name == 'a_propos' %}bg-primary-100 text-primary-700 shadow-md shadow-primary-500/25{% endif %}">
+                    <i class="fas fa-info-circle mr-2"></i>À propos
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-500 to-primary-600 group-hover:w-full transition-all duration-300 {% if request.resolver_match.url_name == 'a_propos' %}w-full{% endif %}"></span>
+                </a>
+                <a href="{% url 'produits' %}" class="nav-link text-white hover:text-primary-600 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:bg-primary-50 hover:scale-105 hover:shadow-lg hover:shadow-primary-500/25 relative group {% if request.resolver_match.url_name == 'produits' %}bg-primary-100 text-primary-700 shadow-md shadow-primary-500/25{% endif %}">
+                    <i class="fas fa-box mr-2"></i>Produits
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-500 to-primary-600 group-hover:w-full transition-all duration-300 {% if request.resolver_match.url_name == 'produits' %}w-full{% endif %}"></span>
+                </a>
+                <a href="{% url 'formations' %}" class="nav-link text-white hover:text-primary-600 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:bg-primary-50 hover:scale-105 hover:shadow-lg hover:shadow-primary-500/25 relative group {% if request.resolver_match.url_name == 'formations' %}bg-primary-100 text-primary-700 shadow-md shadow-primary-500/25{% endif %}">
+                    <i class="fas fa-graduation-cap mr-2"></i>Formations
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-500 to-primary-600 group-hover:w-full transition-all duration-300 {% if request.resolver_match.url_name == 'formations' %}w-full{% endif %}"></span>
+                </a>
+                <a href="{% url 'blog' %}" class="nav-link text-white hover:text-primary-600 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:bg-primary-50 hover:scale-105 hover:shadow-lg hover:shadow-primary-500/25 relative group {% if request.resolver_match.url_name == 'blog' %}bg-primary-100 text-primary-700 shadow-md shadow-primary-500/25{% endif %}">
+                    <i class="fas fa-blog mr-2"></i>Blog
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-500 to-primary-600 group-hover:w-full transition-all duration-300 {% if request.resolver_match.url_name == 'blog' %}w-full{% endif %}"></span>
+                </a>
+                <a href="{% url 'contact' %}" class="nav-link text-white hover:text-primary-600 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:bg-primary-50 hover:scale-105 hover:shadow-lg hover:shadow-primary-500/25 relative group {% if request.resolver_match.url_name == 'contact' %}bg-primary-100 text-primary-700 shadow-md shadow-primary-500/25{% endif %}">
+                    <i class="fas fa-envelope mr-2"></i>Contact
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-500 to-primary-600 group-hover:w-full transition-all duration-300 {% if request.resolver_match.url_name == 'contact' %}w-full{% endif %}"></span>
+                </a>
+                {% if user.is_staff %}
+                <a href="{% url 'tresorerie' %}" class="nav-link text-white hover:text-primary-600 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 hover:bg-primary-50 hover:scale-105 hover:shadow-lg hover:shadow-primary-500/25 relative group {% if request.resolver_match.url_name == 'tresorerie' %}bg-primary-100 text-primary-700 shadow-md shadow-primary-500/25{% endif %}">
+                    <i class="fas fa-wallet mr-2"></i>Trésorerie
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary-500 to-primary-600 group-hover:w-full transition-all duration-300 {% if request.resolver_match.url_name == 'tresorerie' %}w-full{% endif %}"></span>
+                </a>
+                {% endif %}
+            </div>
 
-      {% if user.is_authenticated %}
-      <!-- Cercle profil -->
-      <div
-        class="ml-4 w-10 h-10 rounded-full text-white flex items-center bg-gradient-to-r from-orange-500 to-orange-600 justify-center text-base font-bold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
-      >
-        {{ user.username|first|upper }}
-      </div>
-      {% endif %}
-    </div>
+            <!-- Spacer -->
+            <div class="flex-1"></div>
 
-    <!-- Bouton Menu Mobile -->
-    <button
-      id="mobile-menu-button"
-      aria-expanded="false"
-      class="lg:hidden bg-gradient-to-r from-white to-gray-100 p-3 rounded-lg shadow-lg focus:outline-none hover:shadow-xl transition-all duration-300 hover:scale-105"
-    >
-      <span class="block w-6 h-1 bg-black mb-1 transition-all duration-300"></span>
-      <span class="block w-6 h-1 bg-black transition-all duration-300"></span>
-      <span class="block w-6 h-1 bg-black mt-1 transition-all duration-300"></span>
-    </button>
-  </div>
-
-  <!-- Menu Mobile -->
-  <div
-    id="mobile-menu"
-    class="hidden absolute z-50 top-16 right-4 bg-slate-900/95 backdrop-blur-md text-white shadow-2xl rounded-xl py-4 w-64 text-center transition-all duration-300 scale-95 opacity-0"
-  >
-    <ul class="space-y-4 text-base">
-      <li>
-        <a href="{% url 'accueil' %}" class="flex items-center justify-center gap-3 hover:text-orange-500 transition-all duration-300">
-          <i class="fas fa-home"></i>Accueil
-        </a>
-      </li>
-      <li>
-        <a href="{% url 'a_propos' %}" class="flex items-center justify-center gap-3 hover:text-orange-500 transition-all duration-300">
-          <i class="fas fa-info-circle"></i>À propos
-        </a>
-      </li>
-      <li>
-        <a href="{% url 'produits' %}" class="flex items-center justify-center gap-3 hover:text-orange-500 transition-all duration-300">
-          <i class="fas fa-shopping-cart"></i>Produits
-        </a>
-      </li>
-      <li>
-        <a href="{% url 'formations' %}" class="flex items-center justify-center gap-3 hover:text-orange-500 transition-all duration-300">
-          <i class="fas fa-graduation-cap"></i>Formations
-        </a>
-      </li>
-      <li>
-        <a href="{% url 'blog' %}" class="flex items-center justify-center gap-3 hover:text-orange-500 transition-all duration-300">
-          <i class="fas fa-blog"></i>Blog
-        </a>
-      </li>
-      <li>
-        <a href="{% url 'contact' %}" class="flex items-center justify-center gap-3 hover:text-orange-500 transition-all duration-300">
-          <i class="fas fa-envelope"></i>Contact
-        </a>
-      </li>
-
-      {% if user.is_staff %}
-      <li>
-        <a href="{% url 'tresorerie' %}" class="flex items-center justify-center gap-3 hover:text-orange-500 transition-all duration-300">
-          <i class="fas fa-wallet"></i>Trésorerie
-        </a>
-      </li>
-      {% endif %}
-
-      <li>
-        <a
-          href="{% url 'login' %}"
-          class="block py-3 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 rounded-lg shadow-lg transition-all duration-300 flex items-center justify-center gap-2"
-          ><i class="fas fa-user"></i>Connexion</a
-        >
-      </li>
-      <li>
-        <a
-          href="{% url 'register' %}"
-          class="block py-3 bg-gradient-to-r from-white to-gray-100 text-orange-500 hover:from-gray-100 hover:to-gray-200 rounded-lg shadow-lg transition-all duration-300 font-bold flex items-center justify-center gap-2"
-          ><i class="fas fa-user-plus"></i>S'inscrire</a
-        >
-      </li>
-
-      {% if user.is_authenticated %}
-      <li>
-        <div
-          class="w-12 h-12 rounded-full bg-gray-700 text-white flex items-center justify-center text-lg font-bold mx-auto shadow-lg"
-        >
-          {{ user.username|first|upper }}
+            
+        </div>      
         </div>
-      </li>
-      {% endif %}
-    </ul>
-  </div>
+    </div>
 </nav>
-
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const menuButton = document.getElementById("mobile-menu-button");
-    const menu = document.getElementById("mobile-menu");
-
-    menuButton.addEventListener("click", function () {
-      const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
-      menuButton.setAttribute("aria-expanded", !isExpanded);
-      menu.classList.toggle("hidden");
-      if (isExpanded) {
-        menu.classList.remove("scale-100", "opacity-100");
-        menu.classList.add("scale-95", "opacity-0");
-      } else {
-        menu.classList.remove("scale-95", "opacity-0");
-        menu.classList.add("scale-100", "opacity-100");
-      }
-    });
-  });
-</script>

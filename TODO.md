@@ -1,22 +1,15 @@
-# TODO: Implement Scroll-Triggered Animations Across Website
+# TODO: Improve Navbar and Header Styles
 
-## Templates to Update:
-- [x] templates/accueil_/accueil.html (already has some animations)
-- [ ] templates/formations/formations.html
-- [ ] templates/produits/produits_home.html
-- [ ] templates/blog/blog.html
-- [ ] templates/a_propos/about.html
-- [ ] templates/contact/contact.html
+## Navbar Improvements
+- [x] Add active link highlighting based on current page
+- [x] Enhance hover effects with subtle glows (box-shadow)
+- [x] Improve mobile menu animations (add slide-in effect)
 
-## Animation Classes to Add:
-- `animate-on-scroll` for sections that should trigger on scroll
-- `fade-in` for elements that should fade in
-- `slide-up` for elements that should slide up from bottom
-- `scale-in` for elements that should scale in
-- `animate-delay-100/200/300/400` for staggered animations
+## Header Improvements
+- [x] Add dropdown menu for authenticated users (profile, logout)
+- [x] Add better transitions for profile circle and dropdown
+- [x] Include JavaScript for dropdown toggle
 
-## Implementation Steps:
-1. Add animate-on-scroll to major sections in each template
-2. Add fade-in/slide-up classes to hero elements
-3. Add animation classes to content sections
-4. Test animations by scrolling through pages
+## Testing
+- [x] Test responsive design on mobile and desktop
+- [x] Verify accessibility (ARIA attributes)

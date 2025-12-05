@@ -37,19 +37,22 @@ def blog(request):
 
 
 # ----------------------------------------------------------------
-# 🔹 Vue détaillée : Détail d’un article
+# 🔹 Vue détaillée : Détail d'un article
 # ----------------------------------------------------------------
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from .models import New, Comment
 from .forms import NewForm
+
 from django.utils import timezone
+from django.contrib.auth.decorators import login_required, user_passes_test
+from django.http import HttpResponseForbidden
 
 @login_required(login_url='login')
 def blog_detail(request, pk):
     """
-    Affiche les détails d’un article spécifique,
+    Affiche les détails d'un article spécifique,
     ainsi que ses commentaires et articles similaires.
     """
     new = get_object_or_404(
@@ -73,7 +76,7 @@ def blog_detail(request, pk):
 
     # Gestion du formulaire de commentaire
     if request.method == 'POST':
-        content = request.POST.get('comment_content', '').strip()
+        content = request.POST.get('comment_content')
         if content and request.user.is_authenticated:
             Comment.objects.create(
                 new=new,
@@ -87,15 +90,33 @@ def blog_detail(request, pk):
         'tags': tags,
         'comments': comments,
         'related_posts': related_posts,
-        'now': timezone.now(),  # <-- ajout ici
+        'now': timezone.now(),
         'page_title': f"{new.new_title} | Mon Blog",
     }
 
     return render(request, 'blog/blog_detail.html', context)
 
-# ----------------------------------------------------------------
-# 🔹 Vue de création : Formulaire d’ajout d’article
-# ----------------------------------------------------------------
+@login_required(login_url='login')
+def supprimer_new(request, pk):
+    """
+    Supprime un article de blog si l'utilisateur est l'auteur ou staff.
+    """
+    new = get_object_or_404(New, pk=pk)
+
+    if request.user != new.new_author and not request.user.is_staff:
+        return HttpResponseForbidden("Vous n'avez pas la permission de supprimer cet article.")
+
+    if request.method == 'POST':
+        new.delete()
+        messages.success(request, "L'article a été supprimé avec succès.")
+        return redirect('blog')
+
+    context = {
+        'new': new,
+        'page_title': "Confirmer la suppression",
+    }
+    return render(request, 'blog/blog_confirm_delete.html', context)
+
 @login_required(login_url='login')
 def blog_form(request):
     """
@@ -122,4 +143,3 @@ def blog_form(request):
     }
 
     return render(request, 'blog/blog_form.html', context)
-

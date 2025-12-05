@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'connexion',
     'expertise',
     'appel',
+    'staff',
 ]
 
 MIDDLEWARE = [
@@ -119,6 +120,10 @@ USE_TZ = True
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [os.path.join(BASE_DIR, "static")]
 STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
+
+# Configure static files for the staff app
+STAFF_STATIC_ROOT = os.path.join(BASE_DIR, "staff", "static")
+STAFF_STATIC_URL = "/static/staff/"
 
 # Dossier où seront stockés les fichiers uploadés
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
